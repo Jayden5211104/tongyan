@@ -449,7 +449,7 @@ async function sendHealthMessage() {
   try { const resp = await callDeepSeekAPI(q); healthMessages.value.push({ id: Date.now().toString(), type: 'assistant', content: resp }) } catch { uni.showToast({ title: '网络异常，请稍后重试', icon: 'none' }); setTimeout(() => healthMessages.value.push(generateHealthResponse(q)), 500) }
 }
 async function callDeepSeekAPI(q: string) {
-  const r = await fetch('https://api.deepseek.com/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer sk-45606a1a998b48319d4f3b51d20e4ee8' }, body: JSON.stringify({ model: 'deepseek-chat', messages: [{ role: 'system', content: '你是一位温柔暖心的药膳养生医生，擅长中医食疗养生。请用温柔、关怀的语气回答用户的健康问题，提供专业但易懂的食疗建议。' }, { role: 'user', content: q }], temperature: 0.7, max_tokens: 2000 }) })
+  const r = await fetch('/api/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'system', content: '你是一位温柔暖心的药膳养生医生，擅长中医食疗养生。请用温柔、关怀的语气回答用户的健康问题，提供专业但易懂的食疗建议。' }, { role: 'user', content: q }] }) })
   const d = await r.json(); return d.choices[0].message.content
 }
 function askQuickQuestion(q: string) { healthInput.value = q; sendHealthMessage() }

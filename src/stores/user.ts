@@ -138,7 +138,7 @@ async function login(secretCode: string, name: string, role: 'user' | 'partner')
 
     try {
       const response = await uni.request({
-        url: 'http://localhost:3000/api/login',
+        url: '/api/login',
         method: 'POST',
         data: {
           secret_code: secretCode,
@@ -160,7 +160,7 @@ async function login(secretCode: string, name: string, role: 'user' | 'partner')
         // Fetch partner name from backend
         try {
           const partnerResp = await uni.request({
-            url: `http://localhost:3000/api/partner/${result.pair_id}/${result.user_id}`,
+            url: `/api/partner/${result.pair_id}/${result.user_id}`,
             method: 'GET'
           })
           const backendPartnerName = (partnerResp.data as any)?.name || ''

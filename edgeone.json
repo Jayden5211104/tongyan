@@ -1,4 +1,13 @@
 {
   "buildCommand": "npm run build:h5",
-  "outputDirectory": "dist/build/h5"
+  "outputDirectory": "dist/build/h5",
+  "cloudFunctions": {
+    "nodejs": {
+      "externalNodeModules": ["uuid"]
+    }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/node-functions/api/:path*" },
+    { "source": "/api/ai/:path*", "destination": "/node-functions/ai/:path*" }
+  ]
 }
